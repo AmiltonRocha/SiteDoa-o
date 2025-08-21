@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Ronald McDonald - Transforme pequenas ações em grandes sorrisos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-text">
+                    <div class="logo-icon">🏠❤️</div>
+                    <div class="logo-name">
+                        <span class="institute">Instituto</span>
+                        <span class="ronald">Ronald McDonald</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#programas">Programas</a></li>
+                    <li><a href="#como-ajudar">Como Ajudar</a></li>
+                    <li><a href="#transparencia">Transparência</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li id="navLivelo" style="display: none;"><a href="#livelo">🛍️ Catálogo Livelo</a></li>
+                    <li id="navPortal" style="display: none;"><a href="#portal" class="btn-portal">Portal do Doador</a></li>
+                    <li id="navLogin"><a href="#" onclick="openLoginModal()" class="btn-login">Entrar</a></li>
+                    <li id="navSignup"><a href="#" onclick="openSignupModal()" class="btn-signup">Cadastrar</a></li>
+                    <li id="navUserInfo" style="display: none;">
+                        <div class="user-nav-info">
+                            <span class="user-greeting">Olá, <span id="navUserName">Usuário</span>!</span>
+                            <button onclick="logout()" class="btn-logout">Sair</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">💛 Transforme pequenas ações em grandes sorrisos</h1>
+                <p class="hero-subtitle">O Instituto Ronald McDonald, através de doações, ajuda de voluntários e programas de acolhimento, tem ajudado a impactar positivamente milhares de crianças, adolescentes e suas famílias a se aproximarem da cura do câncer.</p>
+                <button class="btn-primary btn-donate" onclick="openDonationModal()">
+                    <i class="fas fa-heart"></i>
+                    Doe Agora
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">3M+</div>
+                    <div class="stat-label">Crianças beneficiadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1.961</div>
+                    <div class="stat-label">Projetos realizados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40K+</div>
+                    <div class="stat-label">Profissionais capacitados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95K+</div>
+                    <div class="stat-label">Atendimentos anuais</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Flow Modal -->
+    <div id="donationModal" class="modal">
+        <div class="modal-content donation-modal">
+            <div class="modal-header">
+                <h2>💝 Faça a diferença com apenas R$2</h2>
+                <span class="close" onclick="closeDonationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="donation-step" id="donationStep1">
+                    <p class="donation-question">Deseja doar para apoiar crianças com câncer?</p>
+                    
+                    <!-- Seleção de Valor -->
+                    <div class="donation-amount-selection">
+                        <h4>💰 Escolha o valor da sua doação:</h4>
+                        <div class="amount-options">
+                            <button class="amount-option" onclick="selectDonationAmount(2)">
+                                <span class="amount-value">R$ 2,00</span>
+                                <span class="amount-description">Valor mínimo</span>
+                            </button>
+                            <button class="amount-option" onclick="selectDonationAmount(5)">
+                                <span class="amount-value">R$ 5,00</span>
+                                <span class="amount-description">Doação média</span>
+                            </button>
+                            <button class="amount-option" onclick="selectDonationAmount(10)">
+                                <span class="amount-value">R$ 10,00</span>
+                                <span class="amount-description">Doação generosa</span>
+                            </button>
+                            <button class="amount-option" onclick="selectDonationAmount(20)">
+                                <span class="amount-value">R$ 20,00</span>
+                                <span class="amount-description">Doação premium</span>
+                            </button>
+                            <button class="amount-option custom" onclick="showCustomAmountInput()">
+                                <span class="amount-value">Outro valor</span>
+                                <span class="amount-description">Personalizado</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Input para valor personalizado -->
+                        <div class="custom-amount-container" id="customAmountContainer" style="display: none;">
+                            <label for="customAmountInput">Digite o valor desejado (mínimo R$ 2,00):</label>
+                            <div class="custom-amount-input-group">
+                                <span class="currency-symbol">R$</span>
+                                <input type="number" id="customAmountInput" min="2" step="0.01" placeholder="0,00" onchange="validateCustomAmount()">
+                            </div>
+                            <small class="amount-hint">Valor mínimo: R$ 2,00</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Opção de Doação Recorrente -->
+                    <div class="recurring-option-card" id="recurringOptionCard">
+                        <div class="recurring-option-header">
+                            <div class="recurring-icon">🔄</div>
+                            <div class="recurring-text">
+                                <h4>💡 Que tal se tornar um Doador Recorrente?</h4>
+                                <p>Ajude o ano todo com doações automáticas mensais!</p>
+                            </div>
+                        </div>
+                        
+                        <div class="recurring-benefits-mini">
+                            <div class="benefit-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Impacto contínuo</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-star"></i>
+                                <span>+50 pontos mensais</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-medal"></i>
+                                <span>Badge especial</span>
+                            </div>
+                        </div>
+                        
+                        <div class="recurring-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableRecurring" onchange="toggleRecurringOption()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label">Quero ser um Doador Recorrente</span>
+                        </div>
+                        
+                        <!-- Seleção de valores para doação recorrente -->
+                        <div class="recurring-amount-selection" id="recurringAmountSelection" style="display: none;">
+                            <h5>🎯 Escolha o valor mensal da doação recorrente:</h5>
+                            <div class="recurring-amount-options">
+                                <button class="recurring-amount-option" onclick="selectRecurringAmount(5)">
+                                    <span class="amount-value">R$ 5,00</span>
+                                    <span class="amount-description">+125 pontos/mês</span>
+                                </button>
+                                <button class="recurring-amount-option" onclick="selectRecurringAmount(10)">
+                                    <span class="amount-value">R$ 10,00</span>
+                                    <span class="amount-description">+250 pontos/mês</span>
+                                </button>
+                                <button class="recurring-amount-option" onclick="selectRecurringAmount(20)">
+                                    <span class="amount-value">R$ 20,00</span>
+                                    <span class="amount-description">+500 pontos/mês</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-buttons">
+                        <button class="btn-success" id="donateButton" onclick="goToPaymentStep()" disabled>
+                            <i class="fas fa-heart"></i>
+                            <span id="donateButtonText">Selecione um valor para doar</span>
+                        </button>
+                        <button class="btn-secondary" onclick="closeDonationModal()">
+                            Não, obrigado
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="donation-step" id="donationStep2" style="display: none;">
+                    <h3 class="payment-title" id="paymentStepTitle">💳 Escolha a forma de pagamento</h3>
+                    
+                    <!-- Resumo da doação -->
+                    <div class="donation-summary" id="donationSummary">
+                        <div class="summary-row">
+                            <span class="summary-label">Valor da doação:</span>
+                            <span class="summary-value" id="donationAmount">R$ 2,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Tipo de doação:</span>
+                            <span class="summary-value" id="donationType">Única</span>
+                        </div>
+                        <div class="summary-row recurring-only" id="recurringDetails" style="display: none;">
+                            <span class="summary-label">Valor mensal recorrente:</span>
+                            <span class="summary-value" id="recurringAmount">R$ 5,00</span>
+                        </div>
+                        <div class="summary-row recurring-only" id="recurringPoints" style="display: none;">
+                            <span class="summary-label">Pontos mensais:</span>
+                            <span class="summary-value" id="recurringPointsValue">+125 pontos/mês</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-option" onclick="selectPaymentMethod('credit')">
+                            <div class="payment-icon">💳</div>
+                            <div class="payment-info">
+                                <h4>Cartão de Crédito</h4>
+                                <p id="creditDescription">Débito instantâneo e seguro</p>
+                            </div>
+                            <input type="radio" name="paymentMethod" value="credit" hidden>
+                        </div>
+                        
+                        <div class="payment-option" onclick="selectPaymentMethod('pix')">
+                            <div class="payment-icon">🏦</div>
+                            <div class="payment-info">
+                                <h4>PIX</h4>
+                                <p id="pixDescription">Transferência instantânea via QR Code</p>
+                            </div>
+                            <input type="radio" name="paymentMethod" value="pix" hidden>
+                        </div>
+                        
+                        <div class="payment-option" onclick="selectPaymentMethod('boleto')">
+                            <div class="payment-icon">📄</div>
+                            <div class="payment-info">
+                                <h4>Boleto Bancário</h4>
+                                <p id="boletoDescription">Pagamento via código de barras</p>
+                            </div>
+                            <input type="radio" name="paymentMethod" value="boleto" hidden>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações adicionais para doação recorrente -->
+                    <div class="recurring-payment-info" id="recurringPaymentInfo" style="display: none;">
+                        <div class="info-card">
+                            <div class="info-icon">ℹ️</div>
+                            <div class="info-content">
+                                <h4>Doação Recorrente</h4>
+                                <p>Para doações recorrentes, será necessário cadastrar seu cartão de crédito. Suas informações ficam seguras e criptografadas.</p>
+                                <ul>
+                                    <li>✅ Cobrança automática todo mês</li>
+                                    <li>✅ Cancele quando quiser</li>
+                                    <li>✅ Pontos extras garantidos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <button class="btn-secondary" onclick="backToFirstStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar
+                        </button>
+                        <button class="btn-success" id="confirmPaymentBtn" onclick="processPayment()" disabled>
+                            <i class="fas fa-check"></i>
+                            <span id="confirmButtonText">Confirmar Doação</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success">
+            <div class="modal-header">
+                <h2>🎉 Obrigado pela sua doação!</h2>
+                <span class="close" onclick="closeSuccessModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-animation">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <p class="success-message">Seu gesto simples de doar R$2 trouxe esperança para crianças e adolescentes em tratamento contra o câncer.</p>
+                <div class="impact-cards">
+                    <div class="impact-card">
+                        <div class="impact-number">+1</div>
+                        <div class="impact-label">Família ajudada</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">+3</div>
+                        <div class="impact-label">Refeições fornecidas</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-number">+1</div>
+                        <div class="impact-label">Estado beneficiado</div>
+                    </div>
+                </div>
+                <div class="success-actions">
+                    <button class="btn-primary" onclick="donateAgain()">
+                        <i class="fas fa-redo"></i>
+                        Doe Novamente
+                    </button>
+                    <button class="btn-outline" onclick="viewPortal()">
+                        <i class="fas fa-chart-line"></i>
+                        Ver Meu Impacto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portal do Doador Section -->
+    <section id="portal" class="portal-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Portal do Doador</h2>
+            <div class="portal-dashboard">
+                <div class="dashboard-header">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="portalWelcomeMessage">Bem-vindo, Doador!</h3>
+                            <p>Continue fazendo a diferença</p>
+                        </div>
+                    </div>
+                    <div class="donation-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-number">12</div>
+                                <div class="summary-label">Doações realizadas</div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-number">240</div>
+                                <div class="summary-label">Pontos acumulados</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>🏆 Ranking de Doadores</h3>
+                            <div class="ranking-list">
+                                <div class="ranking-item gold">
+                                    <span class="ranking-position">1º</span>
+                                    <span class="ranking-name">Maria Silva</span>
+                                    <span class="ranking-medal">🥇</span>
+                                </div>
+                                <div class="ranking-item silver">
+                                    <span class="ranking-position">2º</span>
+                                    <span class="ranking-name">João Santos</span>
+                                    <span class="ranking-medal">🥈</span>
+                                </div>
+                                <div class="ranking-item bronze">
+                                    <span class="ranking-position">3º</span>
+                                    <span class="ranking-name">Ana Costa</span>
+                                    <span class="ranking-medal">🥉</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>📊 Relatório de Impacto</h3>
+                            <div class="impact-chart">
+                                <div class="chart-item">
+                                    <div class="chart-bar" style="height: 80%"></div>
+                                    <span class="chart-label">Jan</span>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar" style="height: 65%"></div>
+                                    <span class="chart-label">Fev</span>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar" style="height: 90%"></div>
+                                    <span class="chart-label">Mar</span>
+                                </div>
+                                <div class="chart-item">
+                                    <div class="chart-bar" style="height: 75%"></div>
+                                    <span class="chart-label">Abr</span>
+                                </div>
+                            </div>
+                            <p class="chart-description">Famílias ajudadas este ano</p>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>🎖️ Suas Conquistas</h3>
+                            <div class="achievements">
+                                <div class="achievement-item">
+                                    <div class="achievement-icon bronze">🥉</div>
+                                    <div class="achievement-info">
+                                        <h4>Doador Bronze</h4>
+                                        <p>5 doações realizadas</p>
+                                    </div>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon silver">🥈</div>
+                                    <div class="achievement-info">
+                                        <h4>Doador Prata</h4>
+                                        <p>10 doações realizadas</p>
+                                    </div>
+                                </div>
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">🥇</div>
+                                    <div class="achievement-info">
+                                        <h4>Doador Ouro</h4>
+                                        <p>20 doações realizadas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção de Doação Recorrente -->
+            <div class="recurring-donation-section">
+                <h3 class="section-subtitle">💝 Doação Recorrente</h3>
+                <p class="section-description">Configure doações automáticas mensais e ajude crianças o ano todo!</p>
+                
+                <div class="recurring-donation-content">
+                    <div class="recurring-info">
+                        <div class="recurring-status">
+                            <div class="status-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div class="status-details">
+                                <h4 id="recurringStatusTitle">Doação Recorrente Ativa</h4>
+                                <p id="recurringStatusDescription">R$2,00 mensais - Próxima doação: 15/01/2025</p>
+                            </div>
+                        </div>
+                        
+                        <div class="recurring-actions">
+                            <button class="btn-primary" onclick="openRecurringDonationModal()">
+                                <i class="fas fa-edit"></i>
+                                Gerenciar
+                            </button>
+                            <button class="btn-secondary" onclick="pauseRecurringDonation()">
+                                <i class="fas fa-pause"></i>
+                                Pausar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="recurring-benefits">
+                        <h4>🎯 Benefícios da Doação Recorrente:</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Impacto contínuo</strong> - Ajude o ano todo</li>
+                            <li><i class="fas fa-check"></i> <strong>Pontos extras</strong> - +50 pontos mensais</li>
+                            <li><i class="fas fa-check"></i> <strong>Badge especial</strong> - Doador Recorrente</li>
+                            <li><i class="fas fa-check"></i> <strong>Relatórios mensais</strong> - Acompanhe seu impacto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Livelo Section -->
+    <section id="livelo" class="livelo-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">🛍️ Catálogo Livelo</h2>
+            <p class="section-subtitle">Troque seus pontos por produtos incríveis e continue fazendo a diferença!</p>
+            
+            <div class="livelo-header">
+                <div class="points-display">
+                    <div class="points-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="points-info">
+                        <div class="points-number" id="liveloPointsDisplay">240</div>
+                        <div class="points-label">Pontos Disponíveis</div>
+                    </div>
+                </div>
+                <div class="filter-controls">
+                    <select class="category-filter" onchange="filterProducts()">
+                        <option value="all">Todas as Categorias</option>
+                        <option value="vouchers">Vouchers</option>
+                        <option value="products">Produtos</option>
+                        <option value="experiences">Experiências</option>
+                    </select>
+                    <select class="points-filter" onchange="filterProducts()">
+                        <option value="all">Todos os Valores</option>
+                        <option value="low">Até 100 pontos</option>
+                        <option value="medium">100-500 pontos</option>
+                        <option value="high">500+ pontos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Produtos serão inseridos via JavaScript -->
+            </div>
+
+            <!-- Modal de Confirmação de Troca -->
+            <div id="exchangeModal" class="modal">
+                <div class="modal-content exchange">
+                    <div class="modal-header">
+                        <h2>🔄 Confirmar Troca de Pontos</h2>
+                        <span class="close" onclick="closeExchangeModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="exchange-details">
+                            <div class="product-preview">
+                                <img id="exchangeProductImage" src="" alt="Produto">
+                                <h3 id="exchangeProductName"></h3>
+                                <p id="exchangeProductDescription"></p>
+                            </div>
+                            <div class="exchange-summary">
+                                <div class="points-cost">
+                                    <span class="cost-label">Custo em Pontos:</span>
+                                    <span class="cost-amount" id="exchangePointsCost"></span>
+                                </div>
+                                <div class="points-remaining">
+                                    <span class="remaining-label">Pontos Restantes:</span>
+                                    <span class="remaining-amount" id="exchangePointsRemaining"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exchange-actions">
+                            <button class="btn-success" onclick="confirmExchange()">
+                                <i class="fas fa-check"></i>
+                                Confirmar Troca
+                            </button>
+                            <button class="btn-secondary" onclick="closeExchangeModal()">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Sucesso na Troca -->
+            <div id="successExchangeModal" class="modal">
+                <div class="modal-content success-exchange">
+                    <div class="modal-header">
+                        <h2>🎉 Troca Realizada com Sucesso!</h2>
+                        <span class="close" onclick="closeSuccessExchangeModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="success-animation">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <p class="success-message">Parabéns! Sua troca foi realizada com sucesso. Você receberá seu produto em breve.</p>
+                        <div class="exchange-receipt">
+                            <h4>Recibo da Troca</h4>
+                            <div class="receipt-details">
+                                <div class="receipt-item">
+                                    <span>Produto:</span>
+                                    <span id="receiptProductName"></span>
+                                </div>
+                                <div class="receipt-item">
+                                    <span>Pontos gastos:</span>
+                                    <span id="receiptPointsSpent"></span>
+                                </div>
+                                <div class="receipt-item">
+                                    <span>Data:</span>
+                                    <span id="receiptDate"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="success-actions">
+                            <button class="btn-primary" onclick="closeSuccessExchangeModal()">
+                                <i class="fas fa-shopping-bag"></i>
+                                Continuar Comprando
+                            </button>
+                            <button class="btn-outline" onclick="viewExchangeHistory()">
+                                <i class="fas fa-history"></i>
+                                Ver Histórico
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth">
+            <div class="modal-header">
+                <h2>🔐 Entrar na Sua Conta</h2>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" name="password" required placeholder="Sua senha">
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span class="checkmark"></span>
+                            Lembrar de mim
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                <div class="social-login">
+                    <button class="btn-social btn-google">
+                        <i class="fab fa-google"></i>
+                        Continuar com Google
+                    </button>
+                    <button class="btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Continuar com Facebook
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Não tem uma conta? <a href="#" onclick="switchToSignup()">Cadastre-se aqui</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content auth signup-wizard">
+            <div class="modal-header">
+                <h2>📝 Criar Nova Conta</h2>
+                <span class="close" onclick="closeSignupModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Wizard Progress -->
+                <div class="wizard-progress">
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Dados Pessoais</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Senha & Segurança</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Finalizar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="signupForm" class="auth-form">
+                    <!-- Etapa 1: Dados Pessoais -->
+                    <div class="wizard-step active" id="step1">
+                        <h3 class="step-title">👤 Dados Pessoais</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signupFirstName">Nome *</label>
+                                <input type="text" id="signupFirstName" name="firstName" required placeholder="Seu nome">
+                            </div>
+                            <div class="form-group">
+                                <label for="signupLastName">Sobrenome *</label>
+                                <input type="text" id="signupLastName" name="lastName" required placeholder="Seu sobrenome">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email *</label>
+                            <input type="email" id="signupEmail" name="email" required placeholder="seu@email.com">
+                            <small class="form-hint">Será usado para login e comunicações</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPhone">Telefone</label>
+                            <input type="tel" id="signupPhone" name="phone" placeholder="(11) 99999-9999">
+                            <small class="form-hint">Opcional - Para contato em caso de emergência</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupBirthDate">Data de Nascimento</label>
+                            <input type="date" id="signupBirthDate" name="birthDate" placeholder="DD/MM/AAAA">
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2: Senha & Segurança -->
+                    <div class="wizard-step" id="step2">
+                        <h3 class="step-title">🔐 Senha & Segurança</h3>
+                        <div class="form-group">
+                            <label for="signupPassword">Senha *</label>
+                            <div class="password-input">
+                                <input type="password" id="signupPassword" name="password" required placeholder="Mínimo 8 caracteres">
+                                <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="signupPasswordStrength"></div>
+                                </div>
+                                <span class="strength-text" id="signupPasswordText">Força da senha</span>
+                            </div>
+                            <div class="password-requirements">
+                                <small class="requirement" id="length">✓ Pelo menos 8 caracteres</small>
+                                <small class="requirement" id="lowercase">✓ Letra minúscula</small>
+                                <small class="requirement" id="uppercase">✓ Letra maiúscula</small>
+                                <small class="requirement" id="number">✓ Número</small>
+                                <small class="requirement" id="special">✓ Caractere especial</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirmar Senha *</label>
+                            <div class="password-input">
+                                <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="Digite a senha novamente">
+                                <button type="button" class="toggle-password" onclick="togglePassword('signupConfirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-match" id="passwordMatch"></div>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3: Finalizar -->
+                    <div class="wizard-step" id="step3">
+                        <h3 class="step-title">✅ Finalizar Cadastro</h3>
+                        <div class="signup-summary">
+                            <h4>Revise seus dados:</h4>
+                            <div class="summary-item">
+                                <span class="summary-label">Nome:</span>
+                                <span class="summary-value" id="summaryName"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Email:</span>
+                                <span class="summary-value" id="summaryEmail"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Telefone:</span>
+                                <span class="summary-value" id="summaryPhone"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="terms" required>
+                                <span class="checkmark"></span>
+                                Aceito os <a href="#" target="_blank">Termos de Uso</a> e <a href="#" target="_blank">Política de Privacidade</a>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="newsletter">
+                                <span class="checkbox-mark"></span>
+                                Quero receber novidades e atualizações por email
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Navigation -->
+                    <div class="wizard-navigation">
+                        <button type="button" class="btn-secondary btn-back" onclick="previousStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar
+                        </button>
+                        <div class="nav-spacer"></div>
+                        <button type="button" class="btn-primary btn-next" onclick="nextStep()">
+                            Próximo
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn-primary btn-create" onclick="confirmSignup()">
+                            <i class="fas fa-user-plus"></i>
+                            Criar Conta
+                        </button>
+                    </div>
+                </form>
+
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                <div class="social-login">
+                    <button class="btn-social btn-google">
+                        <i class="fab fa-google"></i>
+                        Continuar com Google
+                    </button>
+                    <button class="btn-social btn-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Continuar com Facebook
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Já tem uma conta? <a href="#" onclick="switchToLogin()">Faça login aqui</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Login Modal -->
+    <div id="successLoginModal" class="modal">
+        <div class="modal-content success-login">
+            <div class="modal-header">
+                <h2>🎉 Bem-vindo de volta!</h2>
+                <span class="close" onclick="closeSuccessLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-animation">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <p class="success-message">Login realizado com sucesso! Você está logado como <strong id="loggedUserName"></strong></p>
+                <div class="user-info-display">
+                    <div class="user-avatar-large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="loggedUserFullName"></h3>
+                        <p id="loggedUserEmail"></p>
+                    </div>
+                </div>
+                <div class="success-actions">
+                    <button class="btn-primary" onclick="goToPortal()">
+                        <i class="fas fa-chart-line"></i>
+                        Ir para o Portal
+                    </button>
+                    <button class="btn-outline" onclick="closeSuccessLoginModal()">
+                        Continuar Navegando
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Doação Recorrente -->
+    <div id="recurringDonationModal" class="modal">
+        <div class="modal-content recurring-donation">
+            <div class="modal-header">
+                <h2>💳 Configurar Doação Recorrente</h2>
+                <span class="close" onclick="closeRecurringDonationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="recurring-tabs">
+                    <button class="tab-button active" onclick="switchRecurringTab('setup')">
+                        <i class="fas fa-cog"></i>
+                        Configuração
+                    </button>
+                    <button class="tab-button" onclick="switchRecurringTab('card')">
+                        <i class="fas fa-credit-card"></i>
+                        Cartão
+                    </button>
+                    <button class="tab-button" onclick="switchRecurringTab('schedule')">
+                        <i class="fas fa-calendar"></i>
+                        Agendamento
+                    </button>
+                </div>
+                
+                <!-- Tab de Configuração -->
+                <div class="tab-content active" id="setupTab">
+                    <h3>💰 Valor da Doação</h3>
+                    <div class="donation-amounts">
+                        <button class="amount-option" data-amount="2" onclick="selectAmount(2)">R$ 2,00</button>
+                        <button class="amount-option" data-amount="5" onclick="selectAmount(5)">R$ 5,00</button>
+                        <button class="amount-option" data-amount="10" onclick="selectAmount(10)">R$ 10,00</button>
+                        <button class="amount-option" data-amount="20" onclick="selectAmount(20)">R$ 20,00</button>
+                        <button class="amount-option custom" onclick="showCustomAmount()">Outro valor</button>
+                    </div>
+                    
+                    <div class="custom-amount-input" id="customAmountInput" style="display: none;">
+                        <label for="customAmount">Valor personalizado (R$)</label>
+                        <input type="number" id="customAmount" min="1" max="1000" step="0.01" placeholder="0,00">
+                    </div>
+                    
+                    <h3>📅 Frequência</h3>
+                    <div class="frequency-options">
+                        <label class="frequency-option">
+                            <input type="radio" name="frequency" value="monthly" checked>
+                            <span class="checkmark"></span>
+                            Mensal (Recomendado)
+                        </label>
+                        <label class="frequency-option">
+                            <input type="radio" name="frequency" value="quarterly">
+                            <span class="checkmark"></span>
+                            Trimestral
+                        </label>
+                        <label class="frequency-option">
+                            <input type="radio" name="frequency" value="yearly">
+                            <span class="checkmark"></span>
+                            Anual
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Tab de Cartão -->
+                <div class="tab-content" id="cardTab">
+                    <h3>💳 Informações do Cartão</h3>
+                    <form id="cardForm" class="card-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Número do Cartão</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="off" value="" oninput="formatCardNumber(this)">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardName">Nome no Cartão</label>
+                                <input type="text" id="cardName" placeholder="Como está impresso no cartão" autocomplete="off" value="">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Validade</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5" autocomplete="off" value="" oninput="formatCardExpiry(this)">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV</label>
+                                <input type="text" id="cardCvv" placeholder="123" maxlength="4" autocomplete="off" value="" oninput="formatCardCVV(this)">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardBrand">Bandeira</label>
+                            <select id="cardBrand">
+                                <option value="">Selecione a bandeira</option>
+                                <option value="visa">Visa</option>
+                                <option value="mastercard">Mastercard</option>
+                                <option value="elo">Elo</option>
+                                <option value="amex">American Express</option>
+                                <option value="hipercard">Hipercard</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Tab de Agendamento -->
+                <div class="tab-content" id="scheduleTab">
+                    <h3>📅 Data de Início</h3>
+                    <div class="form-group">
+                        <label for="startDate">Quando começar as doações?</label>
+                        <input type="date" id="startDate" min="">
+                    </div>
+                    
+                    <h3>⏰ Resumo da Configuração</h3>
+                    <div class="recurring-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Valor:</span>
+                            <span class="summary-value" id="summaryAmount">R$ 2,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Frequência:</span>
+                            <span class="summary-value" id="summaryFrequency">Mensal</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Próxima doação:</span>
+                            <span class="summary-value" id="summaryNextDate">15/01/2025</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Pontos mensais:</span>
+                            <span class="summary-value" id="summaryPoints">+50 pontos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recurring-actions">
+                    <button class="btn-secondary" onclick="closeRecurringDonationModal()">
+                        Cancelar
+                    </button>
+                    <button class="btn-primary" onclick="activateRecurringDonation()">
+                        <i class="fas fa-check"></i>
+                        Ativar Doação Recorrente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Instituto Ronald McDonald</h4>
+                    <p>Transformando o cenário da oncologia no Brasil através de doações, voluntários e programas de acolhimento.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#transparencia">Transparência</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-envelope"></i> contato@institutoronald.org.br</p>
+                    <p><i class="fas fa-phone"></i> (11) 3528-7000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Instituto Ronald McDonald. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
