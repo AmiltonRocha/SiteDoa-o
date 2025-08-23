@@ -529,10 +529,11 @@ function clearCardFields() {
         }
     });
     
-    // Resetar select de bandeira
-    const cardBrand = document.getElementById('cardBrand');
-    if (cardBrand) {
-        cardBrand.selectedIndex = 0;
+    // Resetar ícone da bandeira
+    const cardBrandIcon = document.getElementById('cardBrandIcon');
+    if (cardBrandIcon) {
+        cardBrandIcon.className = 'card-brand-icon';
+        cardBrandIcon.innerHTML = '<i class="fas fa-credit-card"></i>';
     }
 }
 
@@ -557,8 +558,8 @@ function formatCardNumber(input) {
 
 // Detectar bandeira do cartão automaticamente
 function detectCardBrand(cardNumber) {
-    const cardBrandSelect = document.getElementById('cardBrand');
-    if (!cardBrandSelect) return;
+    const cardBrandIcon = document.getElementById('cardBrandIcon');
+    if (!cardBrandIcon) return;
     
     let brand = '';
     
@@ -585,10 +586,30 @@ function detectCardBrand(cardNumber) {
                  cleanNumber.startsWith('627780')) {
             brand = 'elo';
         }
+        // Hipercard: começa com 606282
+        else if (cleanNumber.startsWith('606282')) {
+            brand = 'hipercard';
+        }
     }
     
-    // Atualizar select de bandeira
-    cardBrandSelect.value = brand;
+    // Atualizar ícone da bandeira
+    cardBrandIcon.className = 'card-brand-icon ' + brand;
+    
+    // Atualizar ícone baseado na bandeira
+    if (brand === 'visa') {
+        cardBrandIcon.innerHTML = '<i class="fab fa-cc-visa"></i>';
+    } else if (brand === 'mastercard') {
+        cardBrandIcon.innerHTML = '<i class="fab fa-cc-mastercard"></i>';
+    } else if (brand === 'amex') {
+        cardBrandIcon.innerHTML = '<i class="fab fa-cc-amex"></i>';
+    } else if (brand === 'elo') {
+        cardBrandIcon.innerHTML = '<i class="fas fa-credit-card"></i>';
+    } else if (brand === 'hipercard') {
+        cardBrandIcon.innerHTML = '<i class="fas fa-credit-card"></i>';
+    } else {
+        cardBrandIcon.innerHTML = '<i class="fas fa-credit-card"></i>';
+        cardBrandIcon.className = 'card-brand-icon unknown';
+    }
 }
 
 // Formatação automática para data de validade
@@ -794,8 +815,7 @@ function activateRecurringDonation() {
         const cardData = {
             cardNumber: document.getElementById('cardNumber').value,
             cardName: document.getElementById('cardName').value,
-            cardExpiry: document.getElementById('cardExpiry').value,
-            cardBrand: document.getElementById('cardBrand').value
+            cardExpiry: document.getElementById('cardExpiry').value
         };
         saveUserCard(cardData);
     }
@@ -816,7 +836,7 @@ function activateRecurringDonation() {
 
 // Validar formulário de doação recorrente
 function validateRecurringForm() {
-    const requiredFields = ['cardNumber', 'cardName', 'cardExpiry', 'cardCvv', 'cardBrand'];
+    const requiredFields = ['cardNumber', 'cardName', 'cardExpiry', 'cardCvv'];
     
     for (const field of requiredFields) {
         const element = document.getElementById(field);
@@ -1054,6 +1074,7 @@ let selectedPaymentMethod = null;
 let isRecurringDonationEnabled = false;
 let selectedDonationAmount = 0;
 let selectedRecurringAmount = 5;
+let tempDonationAmount = 0; // Variável temporária para preservar valor durante PIX
 
 // Selecionar valor da doação
 function selectDonationAmount(amount) {
@@ -1390,7 +1411,6 @@ function saveUserCard(cardData) {
         currentUser.hasCardRegistered = true;
         currentUser.savedCard = {
             lastFourDigits: cardData.cardNumber.slice(-4),
-            brand: cardData.cardBrand,
             expiryDate: cardData.cardExpiry,
             holderName: cardData.cardName
         };
@@ -1468,6 +1488,11 @@ function processPayment() {
             break;
         case 'pix':
             paymentMessage = 'Gerando QR Code PIX...';
+            // Simular QR Code PIX para usuários não logados
+            if (!isLoggedIn) {
+                showPixQRCode();
+                return; // Não continuar com o processamento normal
+            }
             break;
         case 'boleto':
             paymentMessage = 'Gerando boleto bancário...';
@@ -1491,9 +1516,163 @@ function processPayment() {
             confirmDonation();
         }
         
-        // Resetar modal para próxima doação
-        resetDonationModal();
+        // Resetar modal para próxima doação (exceto se for PIX e usuário não logado)
+        if (!(selectedPaymentMethod === 'pix' && !isLoggedIn)) {
+            resetDonationModal();
+        }
     }, 2000);
+}
+
+// Função para mostrar QR Code PIX simulado
+function showPixQRCode() {
+    // Salvar valor da doação em variável temporária
+    tempDonationAmount = selectedDonationAmount;
+    
+    // Debug: Verificar valor da doação
+    console.log('Valor da doação no PIX:', tempDonationAmount);
+    
+    // Verificar se o valor é válido
+    if (tempDonationAmount <= 0) {
+        alert('Erro: Valor da doação não foi selecionado corretamente. Por favor, tente novamente.');
+        return;
+    }
+    
+    // Fechar modal de doação
+    closeDonationModal();
+    
+    // Criar modal do QR Code PIX
+    const pixModal = document.createElement('div');
+    pixModal.className = 'modal';
+    pixModal.id = 'pixModal';
+    pixModal.innerHTML = `
+        <div class="modal-content pix-modal">
+            <div class="modal-header">
+                <h2>🏦 Pagamento PIX</h2>
+                <span class="close" onclick="closePixModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="pix-instructions">
+                    <h3>💳 Escaneie o QR Code para pagar</h3>
+                    <p>Valor da doação: <strong>R$ ${tempDonationAmount.toFixed(2).replace('.', ',')}</strong></p>
+                    <p>Use o app do seu banco para escanear o código abaixo:</p>
+                </div>
+                
+                <div class="pix-qr-code">
+                    <div class="qr-code-container">
+                        <div class="qr-code-placeholder">
+                            <div class="qr-code-icon">📱</div>
+                            <div class="qr-code-text">QR Code PIX</div>
+                            <div class="qr-code-amount">R$ ${tempDonationAmount.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pix-details">
+                    <div class="pix-info-item">
+                        <span class="info-label">Chave PIX:</span>
+                        <span class="info-value">instituto@ronald.org.br</span>
+                        <button class="btn-copy" onclick="copyPixKey()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="pix-info-item">
+                        <span class="info-label">Valor:</span>
+                        <span class="info-value">R$ ${tempDonationAmount.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <div class="pix-info-item">
+                        <span class="info-label">Vencimento:</span>
+                        <span class="info-value">30 minutos</span>
+                    </div>
+                </div>
+                
+                <div class="pix-actions">
+                    <button class="btn-secondary" onclick="closePixModal()">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button class="btn-success" onclick="simulatePixPayment()">
+                        <i class="fas fa-check"></i>
+                        Simular Pagamento
+                    </button>
+                </div>
+                
+                <div class="pix-tips">
+                    <h4>💡 Dicas para pagar com PIX:</h4>
+                    <ul>
+                        <li>Abra o app do seu banco</li>
+                        <li>Escolha a opção "Pagar com PIX"</li>
+                        <li>Escaneie o QR Code ou cole a chave</li>
+                        <li>Confirme o valor e finalize o pagamento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Adicionar modal ao body
+    document.body.appendChild(pixModal);
+    
+    // Mostrar modal
+    pixModal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+// Função para fechar modal PIX
+function closePixModal() {
+    const pixModal = document.getElementById('pixModal');
+    if (pixModal) {
+        pixModal.remove();
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Função para copiar chave PIX
+function copyPixKey() {
+    navigator.clipboard.writeText('instituto@ronald.org.br').then(() => {
+        // Mostrar feedback visual
+        const copyBtn = document.querySelector('.btn-copy');
+        if (copyBtn) {
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+            copyBtn.style.backgroundColor = '#28a745';
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+                copyBtn.style.backgroundColor = '';
+            }, 2000);
+        }
+    });
+}
+
+// Função para simular pagamento PIX
+function simuatePixPayment() {
+    // Fechar modal PIX
+    closePixModal();
+    
+    // Simular processamento
+    setTimeout(() => {
+        // Processar doação
+        confirmDonation();
+    }, 1000);
+}
+
+// Função corrigida para simular pagamento PIX
+function simulatePixPayment() {
+    // Restaurar valor da doação
+    selectedDonationAmount = tempDonationAmount;
+    
+    // Fechar modal PIX
+    closePixModal();
+    
+    // Simular processamento
+    setTimeout(() => {
+        // Processar doação
+        confirmDonation();
+        
+        // Resetar modal após processar doação PIX
+        setTimeout(() => {
+            resetDonationModal();
+        }, 500);
+    }, 1000);
 }
 
 // Configurar doação recorrente a partir do modal de doação
@@ -1660,6 +1839,27 @@ document.addEventListener('DOMContentLoaded', function() {
 // Mostrar modal de sucesso
 function showSuccessModal() {
     if (successModal) {
+        // Usar tempDonationAmount se disponível (PIX), senão usar selectedDonationAmount
+        const donationValue = tempDonationAmount > 0 ? tempDonationAmount : selectedDonationAmount;
+        
+        // Debug: Verificar qual valor está sendo usado
+        console.log('Valor na tela de sucesso:', donationValue);
+        console.log('selectedDonationAmount:', selectedDonationAmount);
+        console.log('tempDonationAmount:', tempDonationAmount);
+        
+        // Atualizar mensagem de sucesso com o valor da doação
+        const successMessage = successModal.querySelector('.success-message');
+        if (successMessage) {
+            successMessage.innerHTML = `Seu gesto simples de doar <strong>R$ ${donationValue.toFixed(2).replace('.', ',')}</strong> trouxe esperança para crianças e adolescentes em tratamento contra o câncer.`;
+        }
+        
+        // Atualizar título do modal com o valor
+        const modalTitle = successModal.querySelector('.modal-header h2');
+        if (modalTitle) {
+            modalTitle.innerHTML = `🎉 Obrigado pela sua doação de R$ ${donationValue.toFixed(2).replace('.', ',')}!`;
+        }
+        
+        // Mostrar modal
         successModal.style.display = 'block';
         document.body.style.overflow = 'hidden';
     }

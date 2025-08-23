@@ -3083,3 +3083,254 @@ input:checked + .toggle-slider:before {
         font-size: 2rem;
     }
 }
+
+/* Modal PIX Styles */
+.modal-content.pix-modal {
+    max-width: 600px;
+}
+
+.pix-instructions {
+    margin-bottom: 30px;
+}
+
+.pix-instructions h3 {
+    color: var(--navy-blue);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.pix-instructions p {
+    color: var(--medium-gray);
+    margin-bottom: 10px;
+}
+
+.pix-instructions strong {
+    color: var(--coral-red);
+    font-size: 1.2rem;
+}
+
+.pix-qr-code {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.qr-code-container {
+    background: var(--light-gray);
+    border: 3px dashed var(--navy-blue);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+    min-width: 200px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-code-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.qr-code-icon {
+    font-size: 4rem;
+    color: var(--navy-blue);
+}
+
+.qr-code-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--navy-blue);
+}
+
+.qr-code-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--coral-red);
+    background: var(--white);
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--coral-red);
+}
+
+.pix-details {
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.pix-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 51, 102, 0.1);
+}
+
+.pix-info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--navy-blue);
+    min-width: 100px;
+}
+
+.info-value {
+    color: var(--dark-gray);
+    font-weight: 500;
+    flex: 1;
+    text-align: center;
+}
+
+.btn-copy {
+    background: var(--navy-blue);
+    color: var(--white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-copy:hover {
+    background: var(--coral-red);
+    transform: translateY(-1px);
+}
+
+.pix-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pix-tips {
+    background: var(--white);
+    border: 2px solid var(--yellow);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.pix-tips h4 {
+    color: var(--navy-blue);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.pix-tips ul {
+    list-style: none;
+    padding: 0;
+}
+
+.pix-tips li {
+    padding: 8px 0;
+    color: var(--medium-gray);
+    position: relative;
+    padding-left: 25px;
+}
+
+.pix-tips li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--soft-green);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Responsividade para modal PIX */
+@media (max-width: 768px) {
+    .modal-content.pix-modal {
+        width: 95%;
+        margin: 5% auto;
+    }
+    
+    .pix-actions {
+        flex-direction: column;
+    }
+    
+    .qr-code-container {
+        padding: 30px;
+        min-width: 150px;
+        min-height: 150px;
+    }
+    
+    .qr-code-icon {
+        font-size: 3rem;
+    }
+    
+    .pix-info-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .info-label {
+        min-width: auto;
+    }
+}
+
+/* Estilos para o cartão de crédito */
+.card-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.card-input-container input {
+    padding-right: 50px;
+}
+
+.card-brand-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--medium-gray);
+    transition: var(--transition);
+}
+
+.card-brand-icon.visa {
+    color: #1a1f71;
+}
+
+.card-brand-icon.mastercard {
+    color: #eb001b;
+}
+
+.card-brand-icon.elo {
+    color: #00a4e4;
+}
+
+.card-brand-icon.amex {
+    color: #006fcf;
+}
+
+.card-brand-icon.hipercard {
+    color: #d52b1e;
+}
+
+.card-brand-icon.unknown {
+    color: var(--medium-gray);
+}
+
+/* Responsividade para o cartão */
+@media (max-width: 768px) {
+    .card-input-container input {
+        padding-right: 45px;
+    }
+    
+    .card-brand-icon {
+        right: 12px;
+        font-size: 1.1rem;
+    }
+}
